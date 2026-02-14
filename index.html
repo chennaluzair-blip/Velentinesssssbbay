@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine For My Cutooo Jaweriaa ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background: linear-gradient(135deg,#ff2e63,#ff8a8a);
+  overflow-x:hidden;
+  color:white;
+  text-align:center;
+}
+
+/* CONTAINER */
+.container{
+  padding:30px 15px;
+  position:relative;
+  z-index:5;
+}
+
+/* TYPING TEXT */
+.typing-text{
+  font-size:22px;
+  text-shadow:0 0 20px rgba(255,255,255,0.7);
+  min-height:50px;
+  margin-bottom:15px;
+}
+
+/* BUTTON */
+button{
+  padding:14px 22px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  background:white;
+  color:#ff2e63;
+  font-weight:bold;
+  margin-top:15px;
+  cursor:pointer;
+  transition:.3s;
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:1001;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+/* LOVE BOX */
+.lovebox{
+  background: rgba(255,255,255,0.15);
+  padding:20px;
+  border-radius:20px;
+  margin:20px auto;
+  box-shadow:0 0 25px rgba(0,0,0,0.3);
+  line-height:1.6;
+  font-size:16px;
+  max-width:90%;
+  backdrop-filter:blur(10px);
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation: float 7s linear infinite;
+}
+
+@keyframes float{
+  to{transform:translateY(-110vh); opacity:0;}
+}
+
+/* SLIDESHOW */
+.slideshow{
+  width:90%;
+  max-width:450px;
+  height:200px;
+  margin:20px auto;
+  overflow:hidden;
+  border-radius:15px;
+  box-shadow:0 0 20px rgba(0,0,0,0.4);
+  position:relative;
+}
+
+.slideshow img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  position:absolute;
+  opacity:0;
+  transition:opacity 1s;
+}
+
+.slideshow img.active{
+  opacity:1;
+}
+
+/* FIREWORKS CANVAS */
+canvas#fireworks{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+}
+</style>
+</head>
+<body>
+
+<script>
+// PASSWORD
+let pass = prompt("Enter password to open your Valentine page ❤️");
+if(pass !== "jawi292009"){
+  document.body.innerHTML="<h1 style='color:white; padding-top:50px;'>Wrong password! ❌</h1>";
+  throw "Access Denied";
+}
+</script>
+
+<!-- BACKGROUND VIDEO OPTIONAL -->
+<video id="bgVideo" loop muted style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover; z-index:-2; pointer-events:none;">
+  <source src="yourvideo.mp4" type="video/mp4">
+</video>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FIREWORKS CANVAS -->
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+<h1>Happy Valentine My Cutooo Jaweriaa 💖</h1>
+
+<!-- TYPING TEXT -->
+<div class="typing-text" id="typing"></div>
+
+<!-- SLIDESHOW GALLERY -->
+<div class="slideshow">
+  <img src="pic1.jpg" class="active">
+  <img src="pic2.jpg">
+  <img src="pic3.jpg">
+  <img src="pic4.jpg">
+  <img src="pic5.jpg">
+</div>
+
+<div class="lovebox">
+Meri pyaari Jaweriaa ❤️  
+Tum meri life ka sabse khoobsurat hissa ho.  
+Tumhari smile meri khushi hai, tumhari awaaz mera sukoon.  
+Kabhi kabhi baatein hurt karti hain, dil udaas ho jata hai —  
+lekin sach yeh hai ke mera pyaar tumse kabhi kam nahi hota.  
+
+Yar me tumsee bht pyaaar kartaa hoo but abhi kuch batain hai  
+jiski waja se dil dukh gaya hai bhtt —  
+but phir bhi yarr I love youuu my janu babyyy 💞  
+
+Main chahta hoon ke hum har problem saath solve karein,  
+narazgi bhi saath, hasi bhi saath, future bhi saath.  
+You are my favorite person, my comfort, my heart.  
+Forever yours. Always. 💘
+</div>
+
+<button onclick="startLove()">Tap With Love ❤️</button>
+</div>
+
+<script>
+// TYPING EFFECT
+const text = "You are my favorite person, my love, my jaan. Forever yours. 💖";
+let index=0;
+function typeText(){
+  if(index<text.length){
+    document.getElementById("typing").innerHTML+=text.charAt(index);
+    index++;
+    setTimeout(typeText,80);
+  }
+}
+typeText();
+
+// SLIDESHOW
+let slides=document.querySelectorAll(".slideshow img");
+let current=0;
+setInterval(()=>{
+  slides[current].classList.remove("active");
+  current=(current+1)%slides.length;
+  slides[current].classList.add("active");
+},3000);
+
+// TAP BUTTON MUSIC
+function startLove(){
+  var music=document.getElementById("music");
+  var playPromise=music.play();
+  if(playPromise!==undefined){
+    playPromise.then(()=>console.log("Music playing"))
+               .catch(()=>alert("Music play failed. Check file name or browser restrictions."));
+  }
+}
+
+// HEARTS ANIMATION
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(5+Math.random()*4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},400);
+
+// FIREWORKS ANIMATION MOBILE-FRIENDLY
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function random(min,max){return Math.random()*(max-min)+min;}
+
+class Particle{
+  constructor(x,y,color){
+    this.x=x; this.y=y; this.color=color;
+    this.radius=random(2,4);
+    this.speedX=random(-2,2);
+    this.speedY=random(-2,2);
+    this.alpha=1;
+  }
+  update(){ this.x+=this.speedX; this.y+=this.speedY; this.alpha-=0.02;}
+  draw(){ ctx.globalAlpha=this.alpha; ctx.beginPath(); ctx.arc(this.x,this.y,this.radius,0,Math.PI*2); ctx.fillStyle=this.color; ctx.fill();}
+}
+
+let particles=[];
+function createFirework(){
+  let x=random(0,canvas.width);
+  let y=random(0,canvas.height/2);
+  let colors=["#ff2e63","#ff8a8a","#ffb3c6","#fff"];
+  for(let i=0;i<25;i++){particles.push(new Particle(x,y,colors[Math.floor(Math.random()*colors.length)]))}
+}
+
+function animate(){
+  ctx.fillStyle="rgba(0,0,0,0.2)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,i)=>{
+    p.update();
+    p.draw();
+    if(p.alpha<=0) particles.splice(i,1);
+  });
+  requestAnimationFrame(animate);
+}
+setInterval(createFirework,1200);
+animate();
+
+// RESIZE CANVAS ON MOBILE
+window.addEventListener("resize",()=>{
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+});
+</script>
+</body>
+</html>
